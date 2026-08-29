@@ -1,5 +1,3 @@
-//make the board and then print it 
-
 
 function Gameboard(){
 
@@ -17,11 +15,6 @@ function Gameboard(){
     }
 
     const printBoard = () => {
-        // const boardWithCellValues = board.map((row) =>
-        //     row.map((cell) => cell));
-        // console.log(boardWithCellValues);
-
-        // tic tac toe format 
         for( let i = 0 ; i < 3 ; i++){
             console.log(`${board[i][0]} ${board[i][1]} ${board[i][2]}`)
         }
@@ -32,8 +25,6 @@ function Gameboard(){
 
     const playToken = (row, column, playerToken) => {
 
-        let d = board[row][column] ;
-        console.log(d)
         //check availability 
      if(board[row][column] == 0) 
         {
@@ -42,15 +33,11 @@ function Gameboard(){
         }
      else
         {
-
-            console.log("unavailable")
+            console.log("invalid play- try again")
             return false;
         }
-
     }
-
     return { getBoard, printBoard, playToken };
-
 }
 
 function GameController(){
@@ -86,10 +73,42 @@ function GameController(){
             `${getActivePlayer().name} played `
         );
         
-        do{
+        //loop if invalid action
+        
             played = board.playToken(row, column, getActivePlayer().token);
+        
+        if(!played){
+            printNewRound()
+            return;
         }
-        while(!played)
+
+
+        //check win
+        for(let i = 0; i < 3; i++){
+            let playerToken = getActivePlayer().token;
+            let winCondition;
+
+            //check horizontal
+             if( board.getBoard()[i][0]== playerToken &&  board.getBoard()[i][1]== playerToken && board.getBoard()[i][2]== playerToken
+            ||
+            board.getBoard()[0][i]== playerToken &&  board.getBoard()[1][i]== playerToken && board.getBoard()[2][i]== playerToken
+            ||
+            board.getBoard()[0][0]== playerToken &&  board.getBoard()[1][1]== playerToken && board.getBoard()[2][2]== playerToken
+            ||
+            board.getBoard()[2][0]== playerToken &&  board.getBoard()[1][1]== playerToken && board.getBoard()[0][2]== playerToken
+            )
+            { 
+                winCondition = true
+            }
+            
+            if(winCondition)
+            {
+                console.log(`${getActivePlayer().name} won !`)
+                board.printBoard();
+
+                return;
+            }
+        }
 
     switchPlayerTurn();
     printNewRound();
@@ -104,10 +123,7 @@ function GameController(){
 }
 
 const game = GameController()
-game.playRound(1,1)
-game.playRound(2,1)
-game.playRound(0,0)
-game.playRound(0,2)
-game.playRound(2,2)
+
+
 
 
