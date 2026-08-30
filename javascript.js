@@ -24,7 +24,7 @@ function Gameboard(){
     const getBoard = () => board;
 
     const playToken = (row, column, playerToken) => {
-
+        console.log(board)
         //check availability 
      if(board[row][column] == 0) 
         {
@@ -46,11 +46,11 @@ function GameController(){
 
     const players = [
     {
-      name: 'player One',
+      name: 'Player One',
       token: 'X',
     },
     {
-      name: 'player Two',
+      name: 'Player Two',
       token: 'O',
     },
     ];
@@ -67,13 +67,10 @@ function GameController(){
         console.log(`${getActivePlayer().name}'s turn.`);
     };
 
+
+    let winCondition;
+
     const playRound = (row, column) => {
-    // Drop a token for the current player
-        console.log(
-            `${getActivePlayer().name} played `
-        );
-        
-        //loop if invalid action
         
             played = board.playToken(row, column, getActivePlayer().token);
         
@@ -82,11 +79,9 @@ function GameController(){
             return;
         }
 
-
         //check win
         for(let i = 0; i < 3; i++){
             let playerToken = getActivePlayer().token;
-            let winCondition;
 
             //check horizontal
              if( board.getBoard()[i][0]== playerToken &&  board.getBoard()[i][1]== playerToken && board.getBoard()[i][2]== playerToken
@@ -114,15 +109,83 @@ function GameController(){
     printNewRound();
   };
 
-  printNewRound();
+
+
+
+  const getWinCondition = () => winCondition;
+
+    printNewRound();
 
   return {
     playRound,
     getActivePlayer,
+    getBoard: board.getBoard,
+    getWinCondition,
   };
 }
 
-const game = GameController()
+
+function ScreenController() {
+    const game = GameController();
+    const playerTurnDiv = document.querySelector(".turn");
+    const boardDiv = document.querySelector(".board");
+    let win;
+
+
+    const updateScreen = () => {
+    // clear the board
+    boardDiv.textContent = "";
+
+    // get the newest version of the board and player turn
+    const board = game.getBoard();
+    const activePlayer = game.getActivePlayer();
+        console.log(activePlayer)
+
+    // Display player's turn
+    playerTurnDiv.textContent = `${activePlayer.name}'s turn...`;
+
+    //render board
+    for(let i = 0 ; i < 3; i++){
+        const row = document.createElement("div");
+        row.classList.add("row");
+        for(let j = 0 ; j < 3; j++){
+            const cellButton = document.createElement("button");
+            cellButton.textContent = board[i][j];
+            cellButton.dataset.column = j;
+            cellButton.dataset.row = i;
+            row.appendChild(cellButton)
+        }
+        boardDiv.appendChild(row)
+    }
+    win = game.getWinCondition();
+    if(win){
+        playerTurnDiv.textContent = `${activePlayer.name} won!!`
+    }
+
+  };
+
+  // Add event listener for the board
+  function clickHandlerBoard(e) {
+    const selectedColumn = e.target.dataset.column;
+    const selectedRow = e.target.dataset.row;
+
+    // Make sure I've clicked a column and not the gaps in between
+    if (!selectedColumn) return;
+
+    game.playRound(selectedRow,selectedColumn);
+    updateScreen();
+  }
+  boardDiv.addEventListener("click", clickHandlerBoard);
+
+  // Initial render
+  updateScreen();
+
+}
+
+ScreenController();
+
+
+
 
 
 

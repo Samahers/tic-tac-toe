@@ -5,3 +5,19 @@
     box-sizing: border-box;
     
 }
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 2rem;
+  border: 1px solid grey;
+  background: lightyellow;
+  cursor: pointer;
+}
+
+.row{
+    display: flex;
+
+}
