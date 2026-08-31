@@ -40,17 +40,20 @@ function Gameboard(){
     return { getBoard, printBoard, playToken };
 }
 
-function GameController(){
+function GameController(
+playerOneName = "Player One",
+playerTwoName = "Player Two"
+){
 
     const board = Gameboard();
 
     const players = [
     {
-      name: 'Player One',
+      name: playerOneName,
       token: 'X',
     },
     {
-      name: 'Player Two',
+      name: playerTwoName,
       token: 'O',
     },
     ];
@@ -64,11 +67,12 @@ function GameController(){
 
     const printNewRound = () => {
         board.printBoard();
-        console.log(`${getActivePlayer().name}'s turn.`);
+        console.log(`it's ${getActivePlayer().name}'s turn.`);
     };
 
 
     let winCondition;
+    let cellsAvailable;
 
     const playRound = (row, column) => {
         
@@ -105,12 +109,12 @@ function GameController(){
             }
         }
 
+        //check if there is still any cells left
+       
+
     switchPlayerTurn();
     printNewRound();
   };
-
-
-
 
   const getWinCondition = () => winCondition;
 
@@ -126,7 +130,22 @@ function GameController(){
 
 
 function ScreenController() {
-    const game = GameController();
+    const startBtn = document.querySelector(".startBtn");
+    const intro = document.querySelector(".intro");
+    const player1inputName = document.getElementById("player1");
+    const player2inputName = document.getElementById("player2");
+    let player1;
+    let player2;
+
+
+    startBtn.addEventListener("click", () => {
+
+        player1 = player1inputName.value;
+        player2 = player2inputName.value;
+        intro.classList.add("hidden")
+
+
+    let game = GameController(player1, player2);
     const playerTurnDiv = document.querySelector(".turn");
     const boardDiv = document.querySelector(".board");
     let win;
@@ -150,9 +169,16 @@ function ScreenController() {
         row.classList.add("row");
         for(let j = 0 ; j < 3; j++){
             const cellButton = document.createElement("button");
+            if(board[i][j] == 0){
+                cellButton.textContent = " ";
+            }
+            else{
             cellButton.textContent = board[i][j];
+
+            }
             cellButton.dataset.column = j;
             cellButton.dataset.row = i;
+            cellButton.classList.add("cell")
             row.appendChild(cellButton)
         }
         boardDiv.appendChild(row)
@@ -160,12 +186,14 @@ function ScreenController() {
     win = game.getWinCondition();
     if(win){
         playerTurnDiv.textContent = `${activePlayer.name} won!!`
-    }
+        boardDiv.style.pointerEvents = "none";
 
-  };
+    }
+ 
+    };
 
   // Add event listener for the board
-  function clickHandlerBoard(e) {
+    function clickHandlerBoard(e) {
     const selectedColumn = e.target.dataset.column;
     const selectedRow = e.target.dataset.row;
 
@@ -174,13 +202,37 @@ function ScreenController() {
 
     game.playRound(selectedRow,selectedColumn);
     updateScreen();
-  }
-  boardDiv.addEventListener("click", clickHandlerBoard);
+    }
+    boardDiv.addEventListener("click", clickHandlerBoard);
 
-  // Initial render
-  updateScreen();
+
+    function restartHandler() {
+        // Overwrite the game variable with a brand new, clean game instance
+        game = GameController(player1,player2); 
+        boardDiv.style.pointerEvents = "auto";
+        // Re-render the fresh, empty board to the DOM
+        updateScreen(); 
+    }
+
+    const parent = document.body;
+    const restartBtn = document.createElement("button");
+    restartBtn.classList.add("restartBtn")
+    restartBtn.textContent= "restart";
+    restartBtn.addEventListener("click", restartHandler);
+    parent.appendChild(restartBtn)
+
+
+        // Initial render
+        updateScreen();
+    })
+
+
+  
 
 }
+
+
+
 
 ScreenController();
 

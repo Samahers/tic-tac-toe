@@ -4,20 +4,124 @@
     padding: 0;
     box-sizing: border-box;
     
+    
 }
 
+
+
+body{
+
+    font-family: "Bitcount Grid Double", system-ui;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+
+    background: #ffcb6e;
+    color: #ff6d73;
+}
+
+/* 
+ff6d73  red
+ffcb6e yellow
+2584A7 dark blue
+24e5d2 blue
+fff8e9 white
+
+*/ 
+
+.intro{
+    background-color: #fff8e9;
+    padding: 15px;
+}
+
+label{
+    display: block;
+}
+
+.inputs{
+    margin-bottom: 10px;
+}
+
+input[type="text"]{
+    padding-left: 5px;
+    width: 100%;
+    height: 35px;
+
+    
+
+    border: none;
+    background-color: rgba(255, 255, 255, 0.525);
+    color: #2584A7;
+}
+
+.startBtn, .restartBtn{
+
+    display: block;
+    height: 35px;
+    margin: 15px auto 0;
+
+    color: #2584A7;
+    background: #24e5d2;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    font-family: "Bitcount Grid Double", system-ui;
+    transition: 100ms;
+
+}
+
+.restartBtn{
+    width: 100px;
+    background: #ff6d73;
+    color: #fff8e9;
+    margin-top: 30px;
+
+}
+
+.startBtn{
+    width: 100%;
+
+}
+
+.startBtn:hover, .restartBtn:hover{
+    background: #1fccbb;
+
+}
+
+.startBtn:active, .restartBtn:active{
+    transform: scale(0.88);
+
+}
+
+
 .cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-size: 2rem;
-  border: 1px solid grey;
-  background: lightyellow;
-  cursor: pointer;
+    font-size: 4rem;
+    font-weight: 800;
+
+    margin: 3px;
+    background:#fff8e9;
+    color: #2584A7;
+    border: none;
+
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
 }
 
 .row{
     display: flex;
 
+}
+
+.hidden {
+    display: none;
+}
+
+.turn{
+    margin-bottom: 20px;
 }

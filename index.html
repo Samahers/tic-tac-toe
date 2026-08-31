@@ -5,15 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tic tac toe</title>
     <script src="javascript.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Galindo&display=swap" rel="stylesheet">
 </head>
+
 <body>
     
+    <div class="intro">
+        <div class="inputs">
+            <label for="player1">Player one name</label>
+            <input type="text" value="Player one" id="player1" autofocus>
+            
+        </div>
+    
+        <div class="inputs">
+            <label for="player2">Player two name</label>
+            <input type="text" value="Player two" id="player2">
+            
+        </div>
+
+    <button class="startBtn">Start</button>
+    </div>
+    
+
+
 
     <div class="turn"></div>
 
     <div class="board"></div>
     
-    <button class="restartBtn">restart</button>
 
 </body>
 </html>
