@@ -110,13 +110,15 @@ playerTwoName = "Player Two"
         }
 
         //check if there is still any cells left
-       
+       cellsAvailable = board.getBoard().some(row => row.includes(0));
 
     switchPlayerTurn();
     printNewRound();
   };
 
   const getWinCondition = () => winCondition;
+
+  const getCellsAvailable = () => cellsAvailable;
 
     printNewRound();
 
@@ -125,6 +127,7 @@ playerTwoName = "Player Two"
     getActivePlayer,
     getBoard: board.getBoard,
     getWinCondition,
+    getCellsAvailable
   };
 }
 
@@ -149,7 +152,7 @@ function ScreenController() {
     const playerTurnDiv = document.querySelector(".turn");
     const boardDiv = document.querySelector(".board");
     let win;
-
+    let cellsAvailable;
 
     const updateScreen = () => {
     // clear the board
@@ -189,6 +192,14 @@ function ScreenController() {
         boardDiv.style.pointerEvents = "none";
 
     }
+
+    cellsAvailable =game.getCellsAvailable();
+    console.log(cellsAvailable)
+    if(cellsAvailable== false){
+        playerTurnDiv.textContent = `it's a tie`
+        boardDiv.style.pointerEvents = "none";
+    }
+    
  
     };
 
